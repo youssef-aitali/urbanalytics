@@ -10,6 +10,9 @@ import {
   SidebarBody,
 } from "./App.styles.js";
 import { useState } from "react";
+import { Funnel } from "lucide-react";
+import { ChevronsRight } from "lucide-react";
+import { ChevronsLeft } from "lucide-react";
 
 function App() {
   const [isOpen, setIsOpen] = useState(true);
@@ -24,13 +27,13 @@ function App() {
       <BodyContainer $isSidebarOpen={isOpen}>
         <SidebarContainer>
           <SidebarMenu>
-            <span className="material-symbols-outlined">filter_alt</span>
-            <span
-              className="material-symbols-outlined"
+            <Funnel />
+            <div
+              
               onClick={handleSidebarToggle}
             >
-              {isOpen ? "keyboard_double_arrow_left" : "double_arrow"}
-            </span>
+              {isOpen ? <ChevronsLeft /> : <ChevronsRight />}
+            </div>
           </SidebarMenu>
           {isOpen && <SidebarBody>Sidebar body</SidebarBody>}
         </SidebarContainer>
