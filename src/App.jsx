@@ -25,18 +25,15 @@ function App() {
     <Container>
       <Navbar />
       <BodyContainer $isSidebarOpen={isOpen}>
-        <SidebarContainer>
-          <SidebarMenu>
+        <div>
+          <div className="flex flex-col justify-between">
             <Funnel />
-            <div
-              
-              onClick={handleSidebarToggle}
-            >
+            <div onClick={handleSidebarToggle}>
               {isOpen ? <ChevronsLeft /> : <ChevronsRight />}
             </div>
-          </SidebarMenu>
+          </div>
           {isOpen && <SidebarBody>Sidebar body</SidebarBody>}
-        </SidebarContainer>
+        </div>
         <Content />
       </BodyContainer>
     </Container>
