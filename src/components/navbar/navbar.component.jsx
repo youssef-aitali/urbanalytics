@@ -1,7 +1,5 @@
-import { NavbarContainer } from "./navbar.styles.js";
-
 const Navbar = () => {
-  return <NavbarContainer>Urbanalytics</NavbarContainer>;
+  return <div className="border-1 border-b-gray-200">Urbanalytics</div>;
 };
 
 export default Navbar;
