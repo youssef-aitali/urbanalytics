@@ -48,36 +48,26 @@ const Sidebar = () => {
               En vigueur
             </label>
 
-            <label>
-              Numéro du décret
-              <input type="text" className="bg-[#22493E]" />
+            <label className="flex flex-col gap-1 text-sm">
+              Province
+              <select name="type" className="rounded border p-1 bg-[#22493E]">
+                <option value="">Tous les provinces</option>
+                <option value="Béni Mellal">Béni Mellal</option>
+                <option value="Fquih Ben Saleh">Fquih Ben Saleh</option>
+                <option value="Azilal">Azilal</option>
+                <option value="Khouribga">Khouribga</option>
+              </select>
             </label>
 
-            <label>
-              Date du décret
-              <input type="date" className="bg-[#22493E]" />
-            </label>
-
-            <label>
-              Numéro du bulletin officiel
-              <input type="text" className="bg-[#22493E]" />
-            </label>
-
-            <label>
-              Date du bulletin officiel
-              <input type="date" className="bg-[#22493E]" />
-            </label>
-
-            <label>
-              Année d'homologation
-              <input
-                type="range"
-                name="annee_homologation"
-                min={1997}
-                max={2100}
-                step={1}
-                className="w-56 cursor-pointer bg-[#22493E]"
-              />
+            <label className="flex flex-col gap-1 text-sm">
+              Commune
+              <select name="type" className="rounded border p-1 bg-[#22493E]">
+                <option value="">Toutes les communes</option>
+                <option value="Béni Mellal">Béni Mellal</option>
+                <option value="Fquih Ben Saleh">Fquih Ben Saleh</option>
+                <option value="Azilal">Azilal</option>
+                <option value="Khouribga">Khouribga</option>
+              </select>
             </label>
 
             <div className="mt-3 flex gap-2">
