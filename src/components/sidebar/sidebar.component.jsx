@@ -2,9 +2,14 @@ import { useState } from "react";
 import { Funnel } from "lucide-react";
 import { ChevronsRight } from "lucide-react";
 import { ChevronsLeft } from "lucide-react";
+import {
+  PROVINCES as provincesList,
+  COMMUNES as communesList,
+} from "@/constants/communes";
 
 const Sidebar = () => {
   const [isOpen, setIsOpen] = useState(true);
+  const [modeAnnee, setModeAnnee] = useState("annee");
 
   const handleSidebarToggle = () => {
     setIsOpen(!isOpen);
@@ -43,19 +48,24 @@ const Sidebar = () => {
               </select>
             </label>
 
-            <label className="flex items-center gap-2 py-1 text-sm">
-              <input type="checkbox" name="est_en_vigueur" />
-              En vigueur
+            <label className="flex flex-col gap-1 text-sm">
+              Opposabilité
+              <select name="type" className="rounded border p-1 bg-[#22493E]">
+                <option value="">Toutes les statuts</option>
+                <option value="PA">En vigueur</option>
+                <option value="PDAR">Caduc</option>
+              </select>
             </label>
 
             <label className="flex flex-col gap-1 text-sm">
               Province
               <select name="type" className="rounded border p-1 bg-[#22493E]">
                 <option value="">Tous les provinces</option>
-                <option value="Béni Mellal">Béni Mellal</option>
-                <option value="Fquih Ben Saleh">Fquih Ben Saleh</option>
-                <option value="Azilal">Azilal</option>
-                <option value="Khouribga">Khouribga</option>
+                {provincesList.map((province) => (
+                  <option key={province.code} value={province.code}>
+                    {province.nom_fr}
+                  </option>
+                ))}
               </select>
             </label>
 
@@ -63,11 +73,76 @@ const Sidebar = () => {
               Commune
               <select name="type" className="rounded border p-1 bg-[#22493E]">
                 <option value="">Toutes les communes</option>
-                <option value="Béni Mellal">Béni Mellal</option>
-                <option value="Fquih Ben Saleh">Fquih Ben Saleh</option>
-                <option value="Azilal">Azilal</option>
-                <option value="Khouribga">Khouribga</option>
+                {[...communesList]
+                  .sort((a, b) => a.nom_fr.localeCompare(b.nom_fr))
+                  .map((commune) => (
+                    <option key={commune.code_prov} value={commune.code_prov}>
+                      {commune.nom_fr}
+                    </option>
+                  ))}
               </select>
+            </label>
+
+            <label className="flex flex-col gap-1 text-sm">
+              Année d'homologation
+              <div className="flex gap-2 items-center">
+                <input
+                  type="radio"
+                  name="annee_homologation"
+                  id="annee"
+                  onChange={() => setModeAnnee("annee")}
+                  value={modeAnnee === "annee" ? "annee" : ""}
+                  checked={modeAnnee === "annee"}
+                />
+                <label htmlFor="annee">Année</label>
+                <input
+                  type="radio"
+                  name="annee_homologation"
+                  id="periode"
+                  onChange={() => setModeAnnee("periode")}
+                  value={modeAnnee === "periode" ? "periode" : ""}
+                  checked={modeAnnee === "periode"}
+                />
+                <label htmlFor="periode">Période</label>
+              </div>
+              {modeAnnee === "annee" ? (
+                <label className="flex gap-2 items-center">
+                  Année
+                  <input
+                    type="number"
+                    name="annee"
+                    className="rounded border p-1 bg-[#22493E] w-24"
+                    placeholder="Année"
+                    min="1997"
+                    max="2200"
+                  />
+                </label>
+              ) : (
+                <div className="flex gap-2 items-center">
+                  <label className="flex gap-1 items-center">
+                    De
+                    <input
+                      type="number"
+                      name="annee"
+                      className="rounded border p-1 bg-[#22493E] w-24"
+                      placeholder="De"
+                      min="1997"
+                      max="2200"
+                    />
+                  </label>
+                  <label className="flex gap-1 items-center">
+                    A
+                    <input
+                      type="number"
+                      name="annee"
+                      className="rounded border p-1 bg-[#22493E] w-24"
+                      placeholder="A"
+                      min="1997"
+                      max="2200"
+                    />
+                  </label>
+                </div>
+              )}
             </label>
 
             <div className="mt-3 flex gap-2">
