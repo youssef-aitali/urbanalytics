@@ -11,8 +11,39 @@ const Sidebar = () => {
   const [isOpen, setIsOpen] = useState(true);
   const [modeAnnee, setModeAnnee] = useState("annee");
 
+  const [type, setType] = useState("");
+  const [version, setVersion] = useState("");
+  const [opposabilite, setOpposabilite] = useState("");
+  const [province, setProvince] = useState("");
+  const [commune, setCommune] = useState("");
+  const [annee, setAnnee] = useState("");
+  const [periode, setPeriode] = useState({ de: "", a: "" });
+
   const handleSidebarToggle = () => {
     setIsOpen(!isOpen);
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    console.log({
+      type,
+      version,
+      opposabilite,
+      province,
+      commune,
+      annee,
+      periode,
+    });
+  };
+
+  const handleResetFilters = () => {
+    setType("");
+    setVersion("");
+    setOpposabilite("");
+    setProvince("");
+    setCommune("");
+    setAnnee("");
+    setPeriode({ de: "", a: "" });
   };
 
   return (
@@ -26,10 +57,15 @@ const Sidebar = () => {
       {isOpen && (
         <div className="bg-[#102c26] w-64 p-4">
           <div className="text-xl">Filtre des documents</div>
-          <form className="flex flex-col gap-3 mt-6">
+          <form className="flex flex-col gap-3 mt-6" onSubmit={handleSubmit}>
             <label className="flex flex-col gap-1 text-sm">
               Type
-              <select name="type" className="rounded border p-1 bg-[#22493E]">
+              <select
+                name="type"
+                className="rounded border p-1 bg-[#22493E]"
+                value={type}
+                onChange={(e) => setType(e.target.value)}
+              >
                 <option value="">Tous les types</option>
                 <option value="PA">PA</option>
                 <option value="PDAR">PDAR</option>
@@ -41,6 +77,8 @@ const Sidebar = () => {
               <select
                 name="version"
                 className="rounded border p-1 bg-[#22493E]"
+                value={version}
+                onChange={(e) => setVersion(e.target.value)}
               >
                 <option value="">Toutes les versions</option>
                 <option value="Homologation">Homologation</option>
@@ -50,8 +88,13 @@ const Sidebar = () => {
 
             <label className="flex flex-col gap-1 text-sm">
               Opposabilité
-              <select name="type" className="rounded border p-1 bg-[#22493E]">
-                <option value="">Toutes les statuts</option>
+              <select
+                name="opposabilite"
+                className="rounded border p-1 bg-[#22493E]"
+                value={opposabilite}
+                onChange={(e) => setOpposabilite(e.target.value)}
+              >
+                <option value="">Tous les statuts</option>
                 <option value="PA">En vigueur</option>
                 <option value="PDAR">Caduc</option>
               </select>
@@ -59,10 +102,15 @@ const Sidebar = () => {
 
             <label className="flex flex-col gap-1 text-sm">
               Province
-              <select name="type" className="rounded border p-1 bg-[#22493E]">
+              <select
+                name="province"
+                className="rounded border p-1 bg-[#22493E]"
+                value={province}
+                onChange={(e) => setProvince(e.target.value)}
+              >
                 <option value="">Tous les provinces</option>
                 {provincesList.map((province) => (
-                  <option key={province.code} value={province.code}>
+                  <option key={province.code} value={province.nom_fr}>
                     {province.nom_fr}
                   </option>
                 ))}
@@ -71,12 +119,22 @@ const Sidebar = () => {
 
             <label className="flex flex-col gap-1 text-sm">
               Commune
-              <select name="type" className="rounded border p-1 bg-[#22493E]">
+              <select
+                name="commune"
+                className="rounded border p-1 bg-[#22493E]"
+                value={commune}
+                onChange={(e) => setCommune(e.target.value)}
+              >
                 <option value="">Toutes les communes</option>
-                {[...communesList]
+                {communesList
+                  .filter(
+                    (commune) =>
+                      commune.code_prov ===
+                      provincesList.find((p) => p.nom_fr === province)?.code,
+                  )
                   .sort((a, b) => a.nom_fr.localeCompare(b.nom_fr))
                   .map((commune) => (
-                    <option key={commune.code_prov} value={commune.code_prov}>
+                    <option key={commune.code_comm} value={commune.nom_fr}>
                       {commune.nom_fr}
                     </option>
                   ))}
@@ -115,6 +173,8 @@ const Sidebar = () => {
                     placeholder="Année"
                     min="1997"
                     max="2200"
+                    value={annee}
+                    onChange={(e) => setAnnee(e.target.value)}
                   />
                 </label>
               ) : (
@@ -128,6 +188,10 @@ const Sidebar = () => {
                       placeholder="De"
                       min="1997"
                       max="2200"
+                      value={periode.de}
+                      onChange={(e) =>
+                        setPeriode({ ...periode, de: e.target.value })
+                      }
                     />
                   </label>
                   <label className="flex gap-1 items-center">
@@ -139,22 +203,27 @@ const Sidebar = () => {
                       placeholder="A"
                       min="1997"
                       max="2200"
+                      value={periode.a}
+                      onChange={(e) =>
+                        setPeriode({ ...periode, a: e.target.value })
+                      }
                     />
                   </label>
                 </div>
               )}
             </label>
 
-            <div className="mt-3 flex gap-2">
+            <div className="mt-6 grid grid-cols-2 gap-2">
               <button
                 type="button"
-                className="cursor-pointer rounded border px-3 py-1"
+                onClick={handleResetFilters}
+                className="cursor-pointer rounded border px-3 py-1 hover:bg-[#325c53]"
               >
                 Réinitialiser
               </button>
               <button
                 type="submit"
-                className="cursor-pointer rounded bg-blue-700 px-3 py-1 text-white"
+                className="cursor-pointer rounded px-3 py-1 text-[#102c26] bg-[#afe1bf] hover:bg-[#d8eddf]"
               >
                 Appliquer
               </button>

@@ -697,3 +697,28 @@ export const COMMUNES = [
     typ_milieu: "Rural",
   },
 ];
+
+export const DOCUMENTS_URBANISME = [
+  {
+    id_document_urbanisme: "PA_Adouz_Tamchat_2021_Homologation",
+    type: "PA",
+    version: "Homologation",
+    est_en_vigueur: "Oui",
+    id_commune: "05.091.03.11.",
+    numero_decret: "2.21.170",
+    date_decret: "03-06-2014",
+    numero_bulletin_officiel: "6979",
+    date_bulletin_officiel: "19-04-2021",
+  },
+  {
+    id_document_urbanisme: "PA_Afourar_2014_Homologation",
+    type: "PA",
+    version: "Homologation",
+    est_en_vigueur: "Oui",
+    id_commune: "05.081.11.01.",
+    numero_decret: "412.14.2",
+    date_decret: "11-05-2014",
+    numero_bulletin_officiel: "6277",
+    date_bulletin_officiel: "28-07-2014",
+  },
+];
